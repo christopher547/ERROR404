@@ -1,9 +1,9 @@
-inicio5.html.<!DOCTYPE html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Librería - Catálogo, Carrito y Pagos</title>
+    <title>Bookstore - Catalog, Cart, and Checkout</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -38,17 +38,17 @@ inicio5.html.<!DOCTYPE html>
 </head>
 <body>
 
-    <!-- Barra de navegación -->
+    <!-- Navigation bar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">Librería Central</a>
+            <a class="navbar-brand fw-bold" href="#">Central Bookstore</a>
 
             <button class="btn btn-warning position-relative fw-semibold"
                     type="button"
                     data-bs-toggle="offcanvas"
                     data-bs-target="#carritoOffcanvas"
                     aria-controls="carritoOffcanvas">
-                Carrito de compras
+                Shopping Cart
                 <span id="contadorCarrito"
                       class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                     0
@@ -57,51 +57,52 @@ inicio5.html.<!DOCTYPE html>
         </div>
     </nav>
 
-    <!-- Encabezado y filtros -->
+    <!-- Header and filters -->
     <header class="bg-white border-bottom py-4 mb-4">
         <div class="container">
             <div class="row align-items-center g-3">
                 <div class="col-md-5">
-                    <h1 class="h3 mb-1">Catálogo de Libros</h1>
-                    <p class="text-muted mb-0">Explora títulos, agrega al carrito y simula tu pago.</p>
+                    <h1 class="h3 mb-1">Book Catalog</h1>
+                    <p class="text-muted mb-0">Browse titles, add to your cart, and simulate checkout.</p>
                 </div>
                 <div class="col-md-4">
                     <input type="search"
                            id="buscadorLibros"
                            class="form-control"
-                           placeholder="Buscar por título o autor...">
+                           placeholder="Search by title or author...">
                 </div>
                 <div class="col-md-3">
                     <select id="filtroCategoria" class="form-select">
-                        <option value="Todas" selected>Todas las categorías</option>
-                        <option value="Programación">Programación</option>
-                        <option value="Historia">Historia</option>
-                        <option value="Ciencia">Ciencia</option>
-                        <option value="Ficción">Ficción</option>
+                        <option value="Todas" selected>All categories</option>
+                        <option value="matamticas">Mathematics</option>
+                        <option value="administracion">Administration</option>
+                        <option value="Ciencia">Science</option>
+                        <option value="historia">History</option>
+                        <option value="Ingles">English</option>
                     </select>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Catálogo de libros -->
+    <!-- Book catalog -->
     <main class="container pb-5">
         <div id="catalogoLibros" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"></div>
     </main>
 
-    <!-- Pestaña / Panel lateral del Carrito de Compras -->
+    <!-- Shopping Cart side panel -->
     <div class="offcanvas offcanvas-end"
          tabindex="-1"
          id="carritoOffcanvas"
          aria-labelledby="carritoOffcanvasLabel">
         <div class="offcanvas-header border-bottom">
-            <h5 class="offcanvas-title fw-bold" id="carritoOffcanvasLabel">Carrito de compras</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+            <h5 class="offcanvas-title fw-bold" id="carritoOffcanvasLabel">Shopping Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
 
         <div class="offcanvas-body d-flex flex-column justify-content-between">
             <div id="itemsCarrito" class="overflow-auto pe-1">
-                <!-- Se llena dinámicamente con JS -->
+                <!-- Populated dynamically with JS -->
             </div>
 
             <div class="border-top pt-3 mt-3">
@@ -110,7 +111,7 @@ inicio5.html.<!DOCTYPE html>
                     <span id="subtotalCarrito">$0.00</span>
                 </div>
                 <div class="d-flex justify-content-between small text-muted mb-2">
-                    <span>IVA (16%)</span>
+                    <span>Tax / VAT (16%)</span>
                     <span id="ivaCarrito">$0.00</span>
                 </div>
                 <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
@@ -124,57 +125,57 @@ inicio5.html.<!DOCTYPE html>
                             data-bs-toggle="modal"
                             data-bs-target="#pagoModal"
                             disabled>
-                        Proceder al pago
+                        Proceed to Checkout
                     </button>
                     <button id="btnVaciarCarrito"
                             class="btn btn-outline-secondary btn-sm"
                             type="button">
-                        Vaciar carrito
+                        Clear Cart
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal de Pagos -->
+    <!-- Payment Modal -->
     <div class="modal fade" id="pagoModal" tabindex="-1" aria-labelledby="pagoModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="pagoModalLabel">Finalizar compra y pago</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    <h5 class="modal-title fw-bold" id="pagoModalLabel">Complete Purchase and Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <form id="formPago">
                     <div class="modal-body">
                         <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3">
-                            <span>Total a pagar:</span>
+                            <span>Total due:</span>
                             <strong id="totalPagoModal" class="fs-5 text-success">$0.00</strong>
                         </div>
 
                         <div class="mb-3">
-                            <label for="nombreComprador" class="form-label">Nombre completo</label>
+                            <label for="nombreComprador" class="form-label">Full name</label>
                             <input type="text" class="form-control" id="nombreComprador" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="correoComprador" class="form-label">Correo electrónico</label>
+                            <label for="correoComprador" class="form-label">Email address</label>
                             <input type="email" class="form-control" id="correoComprador" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="metodoPago" class="form-label">Método de pago</label>
+                            <label for="metodoPago" class="form-label">Payment method</label>
                             <select class="form-select" id="metodoPago" required>
-                                <option value="tarjeta" selected>Tarjeta de crédito / débito</option>
-                                <option value="transferencia">Transferencia bancaria</option>
-                                <option value="efectivo">Pago en caja / sucursal</option>
+                                <option value="tarjeta" selected>Credit / debit card</option>
+                                <option value="transferencia">Bank transfer</option>
+                                <option value="efectivo">Pay at register / branch</option>
                             </select>
                         </div>
 
-                        <!-- Campos de tarjeta -->
+                        <!-- Card fields -->
                         <div id="camposTarjeta">
                             <div class="mb-3">
-                                <label for="numeroTarjeta" class="form-label">Número de tarjeta</label>
+                                <label for="numeroTarjeta" class="form-label">Card number</label>
                                 <input type="text"
                                        class="form-control"
                                        id="numeroTarjeta"
@@ -183,7 +184,7 @@ inicio5.html.<!DOCTYPE html>
                             </div>
                             <div class="row g-2">
                                 <div class="col-6">
-                                    <label for="vencimientoTarjeta" class="form-label">Vencimiento (MM/AA)</label>
+                                    <label for="vencimientoTarjeta" class="form-label">Expiration (MM/YY)</label>
                                     <input type="text"
                                            class="form-control"
                                            id="vencimientoTarjeta"
@@ -201,31 +202,31 @@ inicio5.html.<!DOCTYPE html>
                             </div>
                         </div>
 
-                        <!-- Instrucción alternativa -->
+                        <!-- Alternative instruction -->
                         <div id="instruccionAlternativa" class="alert alert-info small d-none mt-3 mb-0">
-                            Al confirmar se generará tu referencia de pago para completar la orden.
+                            Upon confirming, your payment reference will be generated to complete the order.
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-primary fw-semibold">Confirmar pago</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary fw-semibold">Confirm Payment</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Modal de Confirmación de Compra -->
+    <!-- Order Confirmation Modal -->
     <div class="modal fade" id="confirmacionModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content text-center p-3">
                 <div class="modal-body">
-                    <h4 class="text-success fw-bold mb-2">¡Pago realizado con éxito!</h4>
-                    <p class="text-muted mb-3">Gracias por tu compra en Librería Central.</p>
-                    <p class="mb-1"><strong>Folio:</strong> <span id="folioOrden"></span></p>
-                    <p class="mb-3"><strong>Total pagado:</strong> <span id="montoPagado"></span></p>
-                    <button type="button" class="btn btn-success px-4" data-bs-dismiss="modal">Aceptar</button>
+                    <h4 class="text-success fw-bold mb-2">Payment successful!</h4>
+                    <p class="text-muted mb-3">Thank you for shopping at Central Bookstore.</p>
+                    <p class="mb-1"><strong>Order ID:</strong> <span id="folioOrden"></span></p>
+                    <p class="mb-3"><strong>Total paid:</strong> <span id="montoPagado"></span></p>
+                    <button type="button" class="btn btn-success px-4" data-bs-dismiss="modal">OK</button>
                 </div>
             </div>
         </div>
@@ -233,12 +234,20 @@ inicio5.html.<!DOCTYPE html>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        const categoryLabels = {
+            "matamticas": "Mathematics",
+            "administracion": "Administration",
+            "Ciencia": "Science",
+            "historia": "History",
+            "Ingles": "English"
+        };
+
         const libros = [
-            { id: 1, titulo: "Temas selesctos de matematicas II", autor: "Elena Ríos", categoria: "matamticas", precio: 260, color: "#1d4ed8" },
-            { id: 2, titulo: "Aplicaciones de la Administracion", autor: "Carlos Mendoza", categoria: "administracion", precio: 260, color: "#991b1b" },
-            { id: 3, titulo: "La Energia en los Procesos de la Vida Diaria", autor: "Sofía Navarro", categoria: "Ciencia", precio: 260, color: "#065f46" },
-            { id: 4, titulo: "Conciencia Historica", autor: "Mateo Valdés", categoria: "historia", precio: 260, color: "#6b21a8" },
-            { id: 5, titulo: "Boarding Pass 5", autor: "Andrés Luna", categoria: "Ingles", precio: 260, color: "#0f766e" },
+            { id: 1, titulo: "Selected Topics in Mathematics II", autor: "Elena Ríos", categoria: "matamticas", precio: 260, color: "#1d4ed8" },
+            { id: 2, titulo: "Applications of Administration", autor: "Carlos Mendoza", categoria: "administracion", precio: 260, color: "#991b1b" },
+            { id: 3, titulo: "Energy in Everyday Life Processes", autor: "Sofía Navarro", categoria: "Ciencia", precio: 260, color: "#065f46" },
+            { id: 4, titulo: "Historical Consciousness", autor: "Mateo Valdés", categoria: "historia", precio: 260, color: "#6b21a8" },
+            { id: 5, titulo: "Boarding Pass 5", autor: "Andrés Luna", categoria: "Ingles", precio: 260, color: "#0f766e" }
         ];
 
         let carrito = JSON.parse(localStorage.getItem("carritoLibreria") || "[]");
@@ -256,7 +265,7 @@ inicio5.html.<!DOCTYPE html>
         const btnVaciarCarrito = document.getElementById("btnVaciarCarrito");
 
         function formatoMoneda(cantidad) {
-            return cantidad.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+            return cantidad.toLocaleString("en-US", { style: "currency", currency: "MXN" });
         }
 
         function guardarCarrito() {
@@ -268,9 +277,11 @@ inicio5.html.<!DOCTYPE html>
             const categoria = filtroCategoriaEl.value;
 
             const filtrados = libros.filter(libro => {
+                const categoriaEnIngles = (categoryLabels[libro.categoria] || "").toLowerCase();
                 const coincideTexto =
                     libro.titulo.toLowerCase().includes(texto) ||
-                    libro.autor.toLowerCase().includes(texto);
+                    libro.autor.toLowerCase().includes(texto) ||
+                    categoriaEnIngles.includes(texto);
                 const coincideCategoria = categoria === "Todas" || libro.categoria === categoria;
                 return coincideTexto && coincideCategoria;
             });
@@ -278,7 +289,7 @@ inicio5.html.<!DOCTYPE html>
             if (filtrados.length === 0) {
                 catalogoEl.innerHTML = `
                     <div class="col-12 text-center py-5 text-muted">
-                        No se encontraron libros con ese criterio.
+                        No books matched your search criteria.
                     </div>`;
                 return;
             }
@@ -290,13 +301,13 @@ inicio5.html.<!DOCTYPE html>
                             ${libro.titulo}
                         </div>
                         <div class="card-body d-flex flex-column">
-                            <span class="badge bg-secondary align-self-start mb-2">${libro.categoria}</span>
+                            <span class="badge bg-secondary align-self-start mb-2">${categoryLabels[libro.categoria] || libro.categoria}</span>
                             <h5 class="card-title mb-1">${libro.titulo}</h5>
                             <p class="card-text text-muted small mb-3">${libro.autor}</p>
                             <div class="mt-auto d-flex justify-content-between align-items-center">
                                 <span class="price-tag">${formatoMoneda(libro.precio)}</span>
                                 <button class="btn btn-primary btn-sm" onclick="agregarAlCarrito(${libro.id})">
-                                    Agregar
+                                    Add
                                 </button>
                             </div>
                         </div>
@@ -360,7 +371,7 @@ inicio5.html.<!DOCTYPE html>
             if (carrito.length === 0) {
                 itemsCarritoEl.innerHTML = `
                     <div class="text-center text-muted py-5">
-                        Tu carrito está vacío.
+                        Your cart is empty.
                     </div>`;
                 return;
             }
@@ -371,7 +382,7 @@ inicio5.html.<!DOCTYPE html>
                         <div class="d-flex justify-content-between align-items-start">
                             <strong class="small">${item.titulo}</strong>
                             <button class="btn-close btn-sm"
-                                    aria-label="Eliminar"
+                                    aria-label="Remove"
                                     onclick="eliminarDelCarrito(${item.id})"></button>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mt-2">
@@ -393,7 +404,7 @@ inicio5.html.<!DOCTYPE html>
             renderCarrito();
         });
 
-        // Alternar campos según método de pago
+        // Toggle fields based on payment method
         const metodoPagoEl = document.getElementById("metodoPago");
         const camposTarjetaEl = document.getElementById("camposTarjeta");
         const instruccionAltEl = document.getElementById("instruccionAlternativa");
@@ -404,7 +415,7 @@ inicio5.html.<!DOCTYPE html>
             instruccionAltEl.classList.toggle("d-none", esTarjeta);
         });
 
-        // Procesar pago simulado
+        // Process simulated payment
         const formPagoEl = document.getElementById("formPago");
         formPagoEl.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -415,7 +426,7 @@ inicio5.html.<!DOCTYPE html>
                 const tarjetaLimpia = document.getElementById("numeroTarjeta").value.replace(/\s+/g, "");
                 const cvv = document.getElementById("cvvTarjeta").value.trim();
                 if (tarjetaLimpia.length < 13 || cvv.length < 3) {
-                    alert("Ingresa un número de tarjeta y CVV válidos.");
+                    alert("Please enter a valid card number and CVV.");
                     return;
                 }
             }
