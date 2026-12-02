@@ -1,3 +1,4 @@
+<!--este codigo permite el acceso a los usuarios y marac error si algo fue escrito incorrectamente-->
 <?php
 incluide("conexion.php");
 
