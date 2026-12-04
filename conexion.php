@@ -1,3 +1,4 @@
+<!--este codigo se asegura de la ruta a la que se dirigira la informacion junto con toos los codigos anteriores.-->
 <?php
 // agregado
 $servidor = "localhost";
