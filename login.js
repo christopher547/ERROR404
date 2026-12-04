@@ -1,6 +1,6 @@
+<!--Este codigo identifica a los usuaios guardados, para que cuando los uusarios ingresen sean mandados al area correspondiente dependiendo de que semestre sean-->
 const formulario = document.getElementById("loginForm");
 
-// Cambia estos nombres de archivo por los de tus 6 códigos reales
 const rutasSemestres = {
     1: "inicio1.html",
     2: "inicio2.html",
