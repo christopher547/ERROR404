@@ -1,3 +1,4 @@
+<!--Este codigo asegura la informacion ingresada en la pagian y se asegura de que al ingresar en login.html, la informacion ingresada sea correcta-->
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
