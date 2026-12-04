@@ -1,16 +1,15 @@
+<!--Este codigo funciona como dice, para una proteccion,es decir,  un seguro para que la informacion escrita sea correcta y asi los usaros puedan ingresar con normalidad-->
 (function () {
     const scriptActual = document.currentScript;
     const semestreRequerido = Number(scriptActual?.getAttribute("data-semestre-requerido"));
 
     const usuarioActivoControl = sessionStorage.getItem("usuarioActivo");
 
-    // 1. Si no hay sesión iniciada, regresar al login
     if (!usuarioActivoControl) {
         window.location.replace("login.html");
         return;
     }
 
-    // 2. Buscar los datos completos del usuario en localStorage
     const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
     const usuarioActual = usuarios.find(u => u.control === usuarioActivoControl);
 
